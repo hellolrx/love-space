@@ -4,24 +4,59 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <title>节日收藏馆 · Gogo & Gigi</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=christmas-1">
 </head>
 <body>
     <main>
         <a href="../../" class="back">‹　回到主页</a>
         <header><small>GOGO　♡　GIGI</small><h1>节日收藏馆</h1>把一起过的节日，一页一页收好。</header>
         <section aria-label="节日故事"></section>
+        <p role="status"></p>
     </main>
     <script type="module">
-        import { festivals } from './festivals.js';
+        import { festivals, canOpenFestival } from './festivals.js';
+        const notice = document.querySelector('[role=status]');
+        let dismiss;
+        const refresh = [];
         for (const story of festivals) {
             const card = document.createElement('a');
-            card.href = story.path;
-            card.innerHTML = `<img src="${story.path}${story.cover}" alt="">
+            card.innerHTML = `<div class="cover"><img src="${story.path}${story.cover}" alt="">
+                <span class="stamp">敬请期待</span></div>
                 <small>${story.date.replaceAll('-', ' . ')}　 /　${story.name}</small>
-                <h2>${story.title}　›</h2>`;
+                <h2>${story.title}</h2>`;
+            const update = () => {
+                if (canOpenFestival(story)) {
+                    card.href = story.path;
+                    card.removeAttribute('role');
+                } else {
+                    card.removeAttribute('href');
+                    card.setAttribute('role', 'button');
+                    card.tabIndex = 0;
+                }
+            };
+            update();
+            refresh.push(update);
+            card.onkeydown = event => {
+                if (!card.hasAttribute('href') && ['Enter', ' '].includes(event.key)) {
+                    event.preventDefault();
+                    card.click();
+                }
+            };
+            card.onclick = event => {
+                update();
+                if (card.hasAttribute('href')) return;
+                event.preventDefault();
+                notice.textContent = story.lockedMessage || '礼物还在准备中，敬请期待。';
+                clearTimeout(dismiss);
+                dismiss = setTimeout(() => notice.textContent = '', 3200);
+            };
             document.querySelector('section').append(card);
         }
+        const refreshCards = () => refresh.forEach(update => update());
+        window.addEventListener('pageshow', refreshCards);
+        window.addEventListener('storage', refreshCards);
+        document.addEventListener('visibilitychange', refreshCards);
+        setInterval(refreshCards, 30000);
     </script>
 </body>
 </html>

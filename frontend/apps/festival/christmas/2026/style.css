@@ -1,0 +1,61 @@
+@font-face { font-family: pen; src: url(../../../home/assets/fonts/ZCOOLKuaiLe-Regular.ttf); font-display: swap; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #102f31; color: #fff3d4; font: 18px/1.5 pen, serif; text-align: center; }
+main { height: 100vh; height: 100dvh; overflow: auto; transition: opacity .65s; --top: max(10px,env(safe-area-inset-top)); }
+.leaving { opacity: 0; pointer-events: none; }
+header { position: fixed; top: var(--top); inset-inline: 0; margin: auto; width: min(94%,510px); display: flex; justify-content: space-between; align-items: center; z-index: 3; }
+button { cursor: pointer; font: inherit; color: inherit; background: none; border: 0; min-height: 44px; touch-action: manipulation; }
+header button { font: 14px system-ui; min-width: 44px; text-shadow: 0 1px 5px #34130a; }
+#sound { font-size: 22px; }
+#sound[aria-pressed=false] { text-decoration: line-through; opacity: .7; }
+#steps { display: flex; gap: 9px; }
+#steps i { width: 6px; height: 6px; border-radius: 6px; background: #fff3d475; }
+#steps .current { width: 23px; background: #ffdd96; }
+section {
+    position: relative; overflow: hidden; min-height: 100%; max-width: 560px; margin: auto;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-evenly;
+    padding: calc(var(--top) + 44px) 12px max(20px,env(safe-area-inset-bottom)); gap: 10px;
+    animation: appear .7s both;
+}
+h1,h2,p { margin: 0; font-weight: normal; }
+p { font-size: clamp(16px,2.25vh,20px); }
+small { font: 14px Georgia, serif; letter-spacing: 2px; color: #ffe2a1; }
+h1 { font-size: clamp(38px,6.6vh,60px); letter-spacing: .12em; text-indent: .12em; text-shadow: 0 0 18px #ffa34c91; }
+h2 { font-size: clamp(20px,3vh,28px); }
+.action, #retry { border-radius: 32px; border: 1px solid #ffc37a; background: linear-gradient(#bc4232,#8c2420); padding: 9px 26px; box-shadow: inset 0 0 0 3px #8f2823,0 5px 16px #2c080942; animation: appear .5s both; }
+.action:active { transform: scale(.97); }
+#town {
+    justify-content: space-between; min-height: max(100%,560px); text-shadow: 0 2px 6px #091a2b;
+    background: linear-gradient(#092432 1%,#112747dc 18%,#13274900 41% 65%,#102d30ec 82%,#102f31 99%),
+        url(assets/christmas-town.webp) center 52% / 100% auto no-repeat, #112747;
+}
+.title { padding-top: 1vh; }
+footer { padding-bottom: 1vh; }
+footer p { margin-bottom: 2vh; }
+.snow { position: absolute; inset: 0; pointer-events: none; }
+.snow i { position: absolute; top: -10px; height: 4px; width: 4px; background: white; box-shadow: 0 0 6px #ffdb9c; border-radius: 50%; animation: fall linear infinite; }
+.snow i:nth-child(even) { opacity: .5; width: 2px; height: 2px; }
+#room { background: radial-gradient(ellipse,#ad5833,#70251f 65%,#381820); }
+.movie { position: relative; height: min(56vh,124vw); aspect-ratio: 9/16; border: 3px solid #f6c980; border-radius: 46% 46% 12px 12px / 22% 22% 12px 12px; overflow: hidden; background: url(assets/christmas-room.webp) center / cover; box-shadow: 0 0 32px #ffbc5766; transition: height .6s; }
+.ready .movie { height: min(46vh,110vw); }
+video { display: block; width: 100%; height: 100%; object-fit: cover; }
+#retry { position: absolute; inset: 0; margin: auto; height: fit-content; width: fit-content; }
+#card { justify-content: center; gap: 2vh; background: linear-gradient(#0a2b2dc9,#183b32b8),url(assets/christmas-room.webp) center/cover; }
+#envelope,article { width: min(94%,380px); background: #fff4dc; color: #603125; border: 6px solid; border-image: repeating-linear-gradient(45deg,#a63228 0 10px,#fff6e3 10px 20px,#246456 20px 30px,#fff6e3 30px 40px) 6; box-shadow: 0 12px 40px #140b00a1; }
+#envelope { position: relative; aspect-ratio: 1.55; padding-top: 140px; padding-bottom: 15px; }
+#envelope::before { content: ''; position: absolute; inset: 0; background: #f0d7b6; clip-path: polygon(0 0,100% 0,50% 65%); }
+#envelope span { position: absolute; top: 12%; inset-inline: 0; font-size: 24px; }
+#envelope b { position: absolute; inset: 0; margin: auto; border-radius: 50%; width: 54px; height: 54px; background: #aa3226; color: #ffd89b; font: 29px/54px Georgia; box-shadow: 0 3px #71201b; }
+article { padding: 10px 10px 16px; animation: unfold .7s both; }
+.photo { height: clamp(78px,18vh,180px); background: url(assets/christmas-room.webp) center 58% / cover; }
+#message p { white-space: pre-line; font-size: clamp(15px,2.1vh,18px); margin: 1.2vh auto; }
+article strong { color: #a42b24; font-size: 21px; }
+article small { display: block; margin-top: 9px; color: #235d4a; }
+@keyframes appear { from { opacity: 0; } }
+@keyframes unfold { from { opacity: 0; transform: perspective(600px) rotateX(-30deg) translateY(28px); } }
+@keyframes fall { to { transform: translate(22px,110vh); } }
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    .snow { display: none; }
+}

@@ -6,9 +6,16 @@ header{text-align:center;margin:7vh 0 6vh}
 small{letter-spacing:2px;color:#a45343;font: bold 13px Georgia,serif}
 h1,h2{font-family:pen,serif;font-weight:400;margin:10px 0}
 h1{font-size:40px;letter-spacing:4px}
-section{display:flex;flex-wrap:wrap;justify-content:center;gap:40px}
+section{display:flex;flex-direction:column;align-items:center;gap:40px}
 section a{background:#fffdf6;padding:12px;width:min(100%,320px);box-shadow:1px 7px 22px #66361221;transform:rotate(-2deg);position:relative;text-align:center;transition:transform .3s}
-section a:hover{transform:rotate(0) translateY(-4px)}
+section a[href]:hover{transform:rotate(0) translateY(-4px)}
 section a:before{content:'';position:absolute;top:-13px;left:35%;width:30%;height:30px;background:#eabda7ba;transform:rotate(6deg)}
-img{width:100%;display:block;margin-bottom:18px}
+.cover{position:relative;margin-bottom:18px}
+img{width:100%;display:block;aspect-ratio:1.49;object-fit:cover;object-position:50% 63%}
+section a:before{z-index:1}
+section a[role=button]{cursor:pointer}
+.stamp{position:absolute;right:5%;top:12%;transform:rotate(12deg);font:23px pen,serif;letter-spacing:3px;padding:5px 8px;color:#a03127;border:4px double;border-radius:6px;background:#fff2dcdf;opacity:.72}
+a[href] .stamp{display:none}
+a[href] h2:after{content:'　›'}
+[role=status]:not(:empty){position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:80%;background:#613529ef;color:#fff4db;padding:10px 18px;border-radius:14px;text-align:center;pointer-events:none}
 h2{font-size:22px}
