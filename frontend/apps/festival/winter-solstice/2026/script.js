@@ -70,9 +70,11 @@ scatter(find('#snow'), 48, '•');
 const bowl = find('#bowl');
 let eaten = 0;
 let movieTimeout;
+let playRetry;
 function serve() {
     if (!bowl.hidden) return;
     clearTimeout(movieTimeout);
+    clearTimeout(playRetry);
     video.pause();
     find('#sweets').classList.add('served');
     bowl.hidden = false;
@@ -82,10 +84,18 @@ function serve() {
 find('#begin').onclick = () => {
     playMusic();
     show(1);
-    movieTimeout = setTimeout(serve, 10000);
+    video.muted = true;
+    video.load();
+    movieTimeout = setTimeout(() => {
+        if (video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) serve();
+    }, 12000);
     video.onended = serve;
     video.onerror = serve;
-    video.play().catch(serve);
+    const startVideo = () => video.play().catch(() => {
+        clearTimeout(playRetry);
+        playRetry = setTimeout(startVideo, 450);
+    });
+    startVideo();
 };
 wishes.forEach(([name, text], index) => {
     const ball = document.createElement('button');
