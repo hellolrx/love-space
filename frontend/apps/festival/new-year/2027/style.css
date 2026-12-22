@@ -38,9 +38,13 @@ video { display: block; width: 100%; height: 100%; object-fit: cover; }
 #envelope { padding: 30px 0; background: linear-gradient(155deg,#da4837,#9a1722); color: #ffdfa3; }
 #envelope span { font-size: 26px; }
 #envelope b { display: block; width: 70px; margin: 26px auto; font-size: 38px; line-height: 70px; border-radius: 50%; color: #ab251c; background: #ffd884; box-shadow: 0 0 0 3px #b72b21,0 0 0 4px #ffd884; }
-article { padding: 20px clamp(14px,5vw,26px); text-align: left; color: #6a3027; background: linear-gradient(120deg,#fff8e6,#ffebc9); font-size: clamp(16px,2.2vh,19px); animation: reveal .7s both; }
+article { position: relative; padding: 58px clamp(14px,5vw,26px) 20px; text-align: left; color: #6a3027; background: linear-gradient(120deg,#fff8e6,#ffebc9); font-size: clamp(16px,2.2vh,19px); animation: reveal .7s both; }
 article small, strong { display: block; text-align: center; color: #b22824; }
 article p { margin: .75em 0; text-wrap: pretty; }
+.letter-stamp { position: absolute; top: -21px; right: 5px; width: clamp(54px,16vw,76px); aspect-ratio: 1; object-fit: contain; transform: rotate(9deg); filter: drop-shadow(0 3px 2px #5c28114d); }
+.sticker { position: absolute; z-index: 1; display: grid; place-items: center; border: 2px solid #fffaf0; box-shadow: 0 2px 5px #5c281133; }
+.sticker-star { top: 34%; right: -11px; width: 30px; height: 30px; color: #a33228; background: #ffd88c; clip-path: polygon(50% 0,62% 34%,98% 35%,70% 57%,80% 92%,50% 72%,20% 92%,30% 57%,2% 35%,38% 34%); font-size: 14px; }
+.sticker-heart { bottom: 23%; left: -12px; width: 27px; height: 27px; border-radius: 50%; color: #fff4df; background: #c94a43; transform: rotate(-12deg); font: 16px/1 system-ui; }
 .signature { text-align: right; margin-bottom: 0; }
 @keyframes reveal { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { section,article { animation: none; } }
