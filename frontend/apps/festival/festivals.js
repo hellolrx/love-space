@@ -9,6 +9,11 @@ export const festivals = [
         date: '2026-12-25', revision: 'r1', name: '圣诞', title: '和你一起欢迎圣诞老啵',
         path: 'christmas/2026/', cover: 'assets/christmas-town.webp',
         lockedMessage: '圣诞礼物还在准备中，12 月 25 日再来拆开吧。'
+    },
+    {
+        date: '2027-01-01', revision: 'r1', name: '元旦', title: '我们一起迈向新的一年',
+        path: 'new-year/2027/', cover: 'assets/new-year-home.webp',
+        lockedMessage: '新年礼物还在准备中，2027 年 1 月 1 日再来拆开吧。'
     }
 ];
 
