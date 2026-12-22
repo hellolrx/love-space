@@ -83,33 +83,6 @@ article img { width: 100%; height: min(27vh, 54vw); object-fit: cover; object-po
 #lines p:nth-child(3) { color: #b04036; font-size: 1.2em; }
 #lines p:last-child { font: italic 16px Georgia; }
 #read { position: absolute; bottom: 8px; right: 10px; font-size: 15px; }
-#hug { position: relative; }
-#hug svg { width: min(98%, 520px, 68vh); overflow: visible; border-radius: 0 0 50% 50% / 0 0 14% 14%; }
-#hug image { transform: translateX(-36px); transition: transform .4s; }
-#hug image + image { transform: translateX(36px); }
-.holding #hug image { transform: translateX(0); transition-duration: 2s; }
-.crystal-ball { position: absolute; z-index: 2; left: 50%; top: 48%; width: min(29vw, 136px); aspect-ratio: 720 / 970; transform: translate(-50%, -50%) scale(.72); opacity: 0; pointer-events: none; transition: opacity .8s, transform 1.1s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 10px 18px #08152b88); }
-.crystal-ball img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
-.orb-scene { position: absolute; z-index: -1; left: 7%; top: 6%; width: 86%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 22%, #7a9dcc, #274875 58%, #172d55); color: #fff4c8; box-shadow: inset 0 0 18px #d9ebff88; }
-.orb-scene::after { content: '❄　·　✦　·　❄'; position: absolute; left: -20%; bottom: 19%; width: 140%; color: #fff; font: 10px Georgia; letter-spacing: 2px; opacity: .8; }
-.orb-moon { position: absolute; left: 17%; top: 14%; font: 23px Georgia; text-shadow: 0 0 8px #ffeaa8; }
-.orb-star { position: absolute; font: 12px Georgia; }
-.orb-star-one { top: 19%; right: 21%; }
-.orb-star-two { top: 34%; left: 26%; }
-.orb-bear { position: absolute; top: 44%; width: 23px; height: 23px; border-radius: 50%; display: grid; place-items: center; color: #f6a1a0; font: 15px Georgia; box-shadow: 0 3px 0 #402a3c; }
-.orb-bear-white { left: 28%; background: #edf7fa; }
-.orb-bear-brown { right: 28%; background: #bd8b76; }
-.orb-scene strong, .orb-scene small { position: absolute; left: 0; width: 100%; text-align: center; }
-.orb-scene strong { bottom: 31%; font: 8px Georgia; letter-spacing: 1px; }
-.orb-scene small { bottom: 20%; color: #dbe8ff; font: 6px system-ui; letter-spacing: 0; }
-.together .crystal-ball { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-#heart { background: #ffefe1; border-radius: 50%; width: 80px; height: 80px; font: 42px Georgia; color: #d34e54; touch-action: none; user-select: none; -webkit-touch-callout: none; box-shadow: 0 0 24px #ff9a8d88; transition: box-shadow .35s; }
-.holding #heart { box-shadow: 0 0 0 9px #ffa7a7,0 0 90px 36px #ffa66b99; transition-duration: 2s; }
-.hold p { margin-top: 18px; }
-.together .hold { visibility: hidden; }
-.together #snow { color: #ffb6ae; }
-.together #hug { background: radial-gradient(circle, #ffc47d88, transparent 68%); }
-.together .meteor { animation: shoot 4s; animation-name: finale; }
 @keyframes appear { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
 @keyframes bob { 0%, 18%, 100% { transform: none; } 50%, 65% { transform: translateY(-5px); } }
@@ -117,7 +90,6 @@ article img { width: 100%; height: min(27vh, 54vw); object-fit: cover; object-po
 @keyframes twinkle { 0%,100% { opacity: .08; } 50% { opacity: .8; } }
 @keyframes fall { to { transform: translate(26px,calc(100vh + 60px)); } }
 @keyframes shoot { 0% { opacity: 0; transform: rotate(-30deg); } 5% { opacity: 1; } 19%,100% { opacity: 0; transform: translate(-65vw,32vw) rotate(-30deg); } }
-@keyframes finale { from { transform: rotate(-30deg); } to { transform: translate(-85vw,44vw) rotate(-30deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
     *, *::before { animation-duration: .01s !important; animation-iteration-count: 1 !important; transition-duration: .01s !important; }
     #snow, .meteor { display: none; }

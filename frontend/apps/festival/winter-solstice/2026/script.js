@@ -48,7 +48,7 @@ function show(index) {
         scene.hidden = position !== index;
         find('#steps').children[position].classList.toggle('current', position === index);
     });
-    find('#steps').setAttribute('aria-label', `第 ${index + 1} 幕，共 4 幕`);
+    find('#steps').setAttribute('aria-label', `第 ${index + 1} 幕，共 3 幕`);
     document.body.dataset.scene = scenes[index].id;
 }
 
@@ -132,42 +132,11 @@ find('.envelope').onclick = () => {
     write();
 };
 paper.onclick = unfold;
-find('#keep').onclick = () => show(3);
+find('#keep').onclick = leave;
 
-const heart = find('#heart');
-let hugging;
 document.addEventListener('contextmenu', event => event.preventDefault());
 document.addEventListener('selectstart', event => event.preventDefault());
 document.addEventListener('dragstart', event => event.preventDefault());
-function release() {
-    clearTimeout(hugging);
-    hugging = null;
-    if (!heart.disabled) document.body.classList.remove('holding');
-}
-function hold() {
-    if (hugging || heart.disabled) return;
-    document.body.classList.add('holding');
-    hugging = setTimeout(() => {
-        heart.disabled = true;
-        document.body.classList.add('together');
-        find('#hug h2').textContent = '抱紧啦，冬至快乐！';
-        find('#snow').replaceChildren();
-        scatter(find('#snow'), 42, '♥');
-        navigator.vibrate?.(45);
-        setTimeout(leave, 3600);
-    }, 2000);
-}
-heart.onpointerdown = event => {
-    if (!event.isPrimary || event.button !== 0) return;
-    heart.setPointerCapture(event.pointerId);
-    hold();
-};
-heart.onlostpointercapture = release;
-heart.oncontextmenu = event => event.preventDefault();
-heart.onkeydown = event => {
-    if (event.key === ' ' || event.key === 'Enter') hold();
-};
-heart.onkeyup = heart.onblur = window.onblur = release;
 show(0);
 const cover = find('.landscape');
 cover.decode().then(() => notify('ready')).catch(() => notify('error'));

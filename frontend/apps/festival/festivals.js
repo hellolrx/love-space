@@ -2,7 +2,7 @@ import { toChinaDateISO } from '../shared/china-time.js';
 
 export const festivals = [
     {
-        date: '2026-12-22', name: '冬至', title: '今夜，想和你一起过冬',
+        date: '2026-12-22', revision: 'r3', name: '冬至', title: '今夜，想和你一起过冬',
         path: 'winter-solstice/2026/', cover: 'assets/night.webp'
     }
 ];
@@ -10,7 +10,7 @@ export const festivals = [
 export function startFestival(identity, showHome) {
     const story = festivals.find(item => item.date === toChinaDateISO());
     if (!story) return false;
-    const key = `festival:${identity}:${story.path}:${story.date}`;
+    const key = `festival:${identity}:${story.path}:${story.date}:${story.revision}`;
     if (localStorage.getItem(key)) return false;
 
     const frame = document.createElement('iframe');
