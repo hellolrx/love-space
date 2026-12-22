@@ -29,9 +29,7 @@ function start() {
     const scenes = [...document.querySelectorAll('section')];
     const steps = find('#steps');
     const sound = find('#sound');
-    const retry = find('#retry');
     const gift = find('#gift');
-    let timer;
 
     function show(index) {
         scenes.forEach((scene, position) => {
@@ -42,17 +40,8 @@ function start() {
         main.scrollTop = 0;
     }
 
-    function offerRetry() {
-        clearTimeout(timer);
-        retry.hidden = false;
-        gift.hidden = false;
-    }
-
     function play() {
-        retry.hidden = true;
-        clearTimeout(timer);
-        timer = setTimeout(offerRetry, 15000);
-        video.play().catch(offerRetry);
+        video.play();
     }
 
     sound.onclick = () => {
@@ -66,28 +55,11 @@ function start() {
         play();
     };
     video.onplaying = () => {
-        clearTimeout(timer);
-        retry.hidden = true;
     };
-    video.onwaiting = () => {
-        clearTimeout(timer);
-        timer = setTimeout(offerRetry, 15000);
-    };
-    video.onpause = () => {
-        if (!video.ended) offerRetry();
-    };
-    video.onerror = offerRetry;
     video.onended = () => {
-        clearTimeout(timer);
-        retry.hidden = true;
         gift.hidden = false;
     };
-    retry.onclick = () => {
-        if (video.error) video.load();
-        play();
-    };
     gift.onclick = () => {
-        clearTimeout(timer);
         video.pause();
         sound.style.visibility = 'hidden';
         show(2);
@@ -96,8 +68,7 @@ function start() {
         find('#envelope').hidden = true;
         find('article').hidden = find('#finish').hidden = false;
     };
-    find('#skip').onclick = find('#finish').onclick = () => {
-        clearTimeout(timer);
+    find('#finish').onclick = () => {
         exit('done');
     };
     show(0);

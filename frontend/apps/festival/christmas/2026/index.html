@@ -11,7 +11,6 @@
 <body>
     <main hidden>
         <header>
-            <button id="skip">跳过</button>
             <div id="steps"><i></i><i></i><i></i></div>
             <button id="sound" aria-label="原声" aria-pressed="true">♫</button>
         </header>
@@ -23,18 +22,17 @@
             </div>
             <div class="snow" aria-hidden="true"></div>
             <footer>
-                <p>外面下着雪，屋子里亮着灯，<br>圣诞老人骑着麋鹿而来<br>放下了一只红糖馒头</p>
+                <p>屋外冷飕飕，屋里小暖炉，<br>圣诞老人骑着麋鹿而来<br>放下了一只红糖馒头</p>
                 <button class="action" id="begin">打开圣诞礼物　🎁</button>
             </footer>
         </section>
         <section id="room" hidden>
-            <h2>你看，布布大王和小一二<br>也在准备圣诞礼物。</h2>
+            <h2>你看，布布大王和小一二<br>正在打开圣诞礼物。</h2>
             <div class="movie">
                 <video muted playsinline webkit-playsinline preload="none" aria-label="布布大王和小一二拆圣诞礼物"></video>
-                <button id="retry" hidden>轻点播放</button>
             </div>
             <audio preload="none"></audio>
-            <p>希望这个冬天，有热腾腾的食物，<br>有亮着灯的房间，<br>还有一个一直陪着你的人。</p>
+            <p>叮叮当当的圣诞老人，<br>带来了铃铃郎朗的小啵，<br>一起围绕这圣诞树旋转跳跃吧。</p>
             <button class="action" id="gift" hidden>拆开礼物　🎁</button>
         </section>
         <section id="card" hidden>

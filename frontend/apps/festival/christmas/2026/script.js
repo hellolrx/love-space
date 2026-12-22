@@ -27,11 +27,8 @@ function start(greeting) {
     const video = find('video');
     const audio = find('audio');
     const sound = find('#sound');
-    const retry = find('#retry');
     const gift = find('#gift');
     const scenes = [...document.querySelectorAll('section')];
-    let timer;
-    let retried = false;
     let finished = false;
     let leaving = false;
 
@@ -47,7 +44,6 @@ function start(greeting) {
     function leave() {
         if (leaving) return;
         leaving = true;
-        clearTimeout(timer);
         video.pause();
         audio.pause();
         main.classList.add('leaving');
@@ -57,17 +53,10 @@ function start(greeting) {
     function finishMovie() {
         if (finished || leaving) return;
         finished = true;
-        clearTimeout(timer);
         video.pause();
         audio.pause();
-        retry.hidden = true;
         gift.hidden = false;
         find('#room').classList.add('ready');
-    }
-
-    function watchProgress() {
-        clearTimeout(timer);
-        timer = setTimeout(finishMovie, 15000);
     }
 
     function playSound() {
@@ -82,17 +71,8 @@ function start(greeting) {
 
     function playMovie() {
         if (finished || leaving) return;
-        retry.hidden = true;
-        watchProgress();
         playSound();
-        video.play().catch(() => {
-            if (finished || leaving) return;
-            audio.pause();
-            if (!retried) {
-                retried = true;
-                setTimeout(playMovie, 400);
-            } else retry.hidden = false;
-        });
+        video.play();
     }
 
     sound.onclick = () => {
@@ -105,11 +85,7 @@ function start(greeting) {
         if (video.currentTime > 0) audio.pause();
     };
     video.onpause = () => audio.pause();
-    video.ontimeupdate = () => {
-        if (!finished && !leaving && !video.paused) watchProgress();
-    };
-    video.onended = video.onerror = finishMovie;
-    retry.onclick = playMovie;
+    video.onended = finishMovie;
     find('#begin').onclick = () => {
         show(1);
         video.muted = true;
@@ -130,7 +106,7 @@ function start(greeting) {
         }
         find('article').hidden = find('#finish').hidden = false;
     };
-    find('#skip').onclick = find('#finish').onclick = leave;
+    find('#finish').onclick = leave;
     for (let index = 0; index < 38; index++) {
         const flake = document.createElement('i');
         flake.style.left = `${Math.random() * 100}%`;
