@@ -136,6 +136,9 @@ find('#keep').onclick = () => show(3);
 
 const heart = find('#heart');
 let hugging;
+document.addEventListener('contextmenu', event => event.preventDefault());
+document.addEventListener('selectstart', event => event.preventDefault());
+document.addEventListener('dragstart', event => event.preventDefault());
 function release() {
     clearTimeout(hugging);
     hugging = null;
