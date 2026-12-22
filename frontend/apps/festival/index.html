@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>节日收藏馆 · Gogo & Gigi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <a href="../../" class="back">‹　回到主页</a>
+        <header><small>GOGO　♡　GIGI</small><h1>节日收藏馆</h1>把一起过的节日，一页一页收好。</header>
+        <section aria-label="节日故事"></section>
+    </main>
+    <script type="module">
+        import { festivals } from './festivals.js';
+        for (const story of festivals) {
+            const card = document.createElement('a');
+            card.href = story.path;
+            card.innerHTML = `<img src="${story.path}${story.cover}" alt="">
+                <small>${story.date.replaceAll('-', ' . ')}　 /　${story.name}</small>
+                <h2>${story.title}　›</h2>`;
+            document.querySelector('section').append(card);
+        }
+    </script>
+</body>
+</html>

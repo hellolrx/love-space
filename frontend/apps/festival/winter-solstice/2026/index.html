@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#142342">
+    <title>我们的第二个冬至 · Gogo ♡ Gigi</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="script.js"></script>
+</head>
+<body>
+    <audio id="music" src="assets/winter.m4a" loop preload="none"></audio>
+    <div id="sky" aria-hidden="true"><i class="moon"></i><i class="meteor"></i></div>
+    <header>
+        <button id="skip">跳过</button>
+        <div id="steps" aria-label="第一幕"><i></i><i></i><i></i><i></i></div>
+        <button id="sound" aria-label="背景音乐" aria-pressed="false">♫</button>
+    </header>
+    <main>
+        <section id="night">
+            <div class="intro">
+                <small>2026　·　12　·　22</small>
+                <h1>冬至</h1>
+                <p>Gigi，冬至快乐。<br>这是我们在一起的第二个冬至。</p>
+            </div>
+            <img class="landscape" src="assets/night.webp" alt="一二和布布在雪夜的小木屋前吃汤圆">
+            <div class="foot">
+                <p>听说今天的夜很长，<br>所以我给你准备了一点小惊喜。</p>
+                <button class="action" id="begin">牵住我的手　♡</button>
+            </div>
+        </section>
+        <section id="sweets" hidden>
+            <div class="movie"><video muted playsinline webkit-playsinline poster="assets/sweet.webp" preload="none" src="assets/bowl.mp4"></video></div>
+            <h2>一碗甜甜的喜欢</h2>
+            <div id="bowl" hidden></div>
+            <div class="reply" aria-live="polite">
+                <p id="wish">Gigi，汤圆煮好啦！</p>
+                <small id="count"></small>
+                <button class="action" id="more" hidden>碗底还有什么？</button>
+            </div>
+        </section>
+        <section id="letter" hidden>
+            <button class="envelope" aria-label="打开冬日来信"><span>To Gigi</span><b>❄</b></button>
+            <p id="invitation">汤圆吃完啦？<br>可是我的喜欢还没有说完呢。<br><br>轻点信封，拆开冬日来信</p>
+            <article hidden>
+                <img src="assets/fire.webp" alt="壁炉边，一二和布布在一起吃汤圆">
+                <div id="lines"></div>
+                <button id="read">展开全文</button>
+            </article>
+            <button class="action" id="keep" hidden>把喜欢收好　♡</button>
+        </section>
+        <section id="hug" hidden>
+            <small>GOGO　♡　GIGI</small>
+            <h2>天气这么冷，<br>要不要抱一下？</h2>
+            <svg viewBox="0 180 400 260" role="img" aria-label="一二和布布在雪地里相拥">
+                <defs>
+                    <clipPath id="white"><path d="M87 244Q122 218 150 227C154 207 196 211 181 247Q205 271 196 304L195 333 158 366Q185 397 148 398L88 389 92 365Q40 351 45 280C20 280 42 229 68 246Z"/></clipPath>
+                    <clipPath id="brown"><path d="M216 250C204 220 234 202 250 227Q298 214 333 241C360 225 378 260 357 276Q375 342 317 364L323 396 243 402Q220 389 247 371L223 352Q179 340 195 302Q195 266 216 250Z"/></clipPath>
+                </defs>
+                <image href="assets/sweet.webp" width="400" height="590" clip-path="url(#white)"/>
+                <image href="assets/sweet.webp" width="400" height="590" clip-path="url(#brown)"/>
+                <path fill="#e7efff" d="M0 407Q106 360 200 389T400 399V440H0Z"/>
+                <path fill="#fff9f2" d="M0 416Q85 438 213 402T400 417V440H0Z"/>
+            </svg>
+            <div class="hold"><button id="heart" aria-label="长按两秒拥抱">♥</button><p>长按爱心，抱抱我</p></div>
+        </section>
+    </main>
+    <div id="snow" aria-hidden="true"></div>
+</body>
+</html>

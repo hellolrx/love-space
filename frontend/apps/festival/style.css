@@ -1,0 +1,14 @@
+@font-face{font-family:pen;src:url(../home/assets/fonts/ZCOOLKuaiLe-Regular.ttf);font-display:swap}
+body{margin:0;background:linear-gradient(#f9e6df88,transparent 55%),repeating-linear-gradient(#fdf6eb 0 29px,#ecdece 30px);color:#754335;min-height:100vh;font:15px/1.7 system-ui}
+main{margin:auto;width:min(88%,780px);padding:calc(22px + env(safe-area-inset-top)) 0 60px}
+a{color:inherit;text-decoration:none}
+header{text-align:center;margin:7vh 0 6vh}
+small{letter-spacing:2px;color:#a45343;font: bold 13px Georgia,serif}
+h1,h2{font-family:pen,serif;font-weight:400;margin:10px 0}
+h1{font-size:40px;letter-spacing:4px}
+section{display:flex;flex-wrap:wrap;justify-content:center;gap:40px}
+section a{background:#fffdf6;padding:12px;width:min(100%,320px);box-shadow:1px 7px 22px #66361221;transform:rotate(-2deg);position:relative;text-align:center;transition:transform .3s}
+section a:hover{transform:rotate(0) translateY(-4px)}
+section a:before{content:'';position:absolute;top:-13px;left:35%;width:30%;height:30px;background:#eabda7ba;transform:rotate(6deg)}
+img{width:100%;display:block;margin-bottom:18px}
+h2{font-size:22px}

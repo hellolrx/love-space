@@ -34,7 +34,7 @@ const App = {
 
         // 移除 Loading 遮罩
         if (isLoggedIn) {
-            await this.showPage('main', { waitForData: true });
+            await this.enterHome();
         } else {
             this.showPage('auth');
         }
@@ -42,6 +42,22 @@ const App = {
         } finally {
             LoadingScreen.hide({ task: true });
         }
+    },
+
+    async enterHome() {
+        const showHome = () => this.showPage('main', { waitForData: true });
+        if (Auth.user?.identity === 'Gigi') {
+            try {
+                const { startFestival } = await import('../festival/festivals.js');
+                if (startFestival(Auth.user.identity, showHome)) {
+                    document.getElementById('page-auth').classList.add('hidden');
+                    return;
+                }
+            } catch (error) {
+                console.warn('节日页不可用', error);
+            }
+        }
+        await showHome();
     },
 
     async showPage(pageName, { waitForData = false } = {}) {
@@ -239,7 +255,7 @@ const App = {
         try {
             await LoadingScreen.withLoading(async () => {
                 await Auth.loginWithPassword(identity, password);
-                await this.showPage('main', { waitForData: true });
+                await this.enterHome();
             });
         } catch (e) {
             alert(e.message);
