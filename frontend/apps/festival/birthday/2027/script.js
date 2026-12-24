@@ -5,8 +5,10 @@ const find = selector => document.querySelector(selector);
 const main = find('main');
 const video = find('video');
 const embedded = window.parent !== window;
+let microphone;
 
 function exit(status) {
+    stopListening();
     video.pause();
     main.hidden = true;
     if (embedded) window.parent.postMessage(`festival:${status}`, location.origin);
@@ -64,18 +66,7 @@ function start() {
         }
         show(2);
     };
-    const wishes = ['第一口气，吹来甜甜的梦', '第二口气，吹来满满的好运', '愿望收好啦，布布替你保密！'];
-    let blown = 0;
-    for (const candle of document.querySelectorAll('.candles button')) {
-        candle.onclick = () => {
-            candle.disabled = true;
-            find('#wishes h2').textContent = wishes[blown++];
-            if (blown === wishes.length) {
-                find('#wishes p').textContent = '还有一份暖乎乎的礼物在等你。';
-                find('#to-hug').hidden = false;
-            }
-        };
-    }
+    setupWishes();
     find('#to-hug').onclick = () => show(3);
     setupHug();
     find('#to-letter').onclick = () => show(4);
@@ -87,6 +78,91 @@ function start() {
     show(0);
     main.hidden = false;
     if (embedded) window.parent.postMessage('festival:ready', location.origin);
+}
+
+function stopListening() {
+    if (!microphone) return;
+    cancelAnimationFrame(microphone.frame);
+    microphone.stream?.getTracks().forEach(track => track.stop());
+    microphone.context.close();
+    microphone = null;
+    find('#mic').textContent = '开启麦克风吹蜡烛';
+    find('#wishes p').textContent = '轻点星星，也能吹灭蜡烛哦';
+}
+
+function setupWishes() {
+    const scene = find('#wishes');
+    const hint = find('#wishes p');
+    const mic = find('#mic');
+    const candles = [...scene.querySelectorAll('.candles button')];
+    const wishes = ['第一口气，吹来甜甜的梦', '第二口气，吹来满满的好运', '愿望收好啦，布布替你保密！'];
+    let blown = 0;
+    find('#light').onclick = () => {
+        scene.classList.add('blowing');
+        find('#light').hidden = true;
+        find('.candles').hidden = false;
+        mic.hidden = !navigator.mediaDevices?.getUserMedia || !window.AudioContext;
+        hint.textContent = mic.hidden ? '轻点星星，一支支吹灭吧' : '轻点星星，或开启麦克风吹一吹';
+    };
+    for (const candle of candles) {
+        candle.onclick = () => {
+            candle.disabled = true;
+            find('#wishes h2').textContent = wishes[blown++];
+            if (blown !== candles.length) return;
+            stopListening();
+            scene.classList.replace('blowing', 'fulfilled');
+            mic.hidden = true;
+            hint.textContent = '还有一份暖乎乎的礼物在等你。';
+            find('#to-hug').hidden = false;
+        };
+    }
+    mic.onclick = async () => {
+        if (microphone) return stopListening();
+        let session;
+        try {
+            session = { context: new AudioContext() };
+            microphone = session;
+            mic.textContent = '取消开启';
+            hint.textContent = '只在本机感应音量，不录音、不上传';
+            await session.context.resume();
+            if (session !== microphone) return;
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: { noiseSuppression: false, autoGainControl: false } });
+            if (session !== microphone) {
+                stream.getTracks().forEach(track => track.stop());
+                return;
+            }
+            session.stream = stream;
+            stream.getAudioTracks()[0].onended = stopListening;
+            const analyser = session.context.createAnalyser();
+            session.context.createMediaStreamSource(stream).connect(analyser);
+            mic.textContent = '关闭麦克风';
+            hint.textContent = '对着麦克风吹一吹，也可以点星星';
+            const samples = new Float32Array(analyser.fftSize);
+            let started;
+            function listen(now) {
+                analyser.getFloatTimeDomainData(samples);
+                let energy = 0;
+                for (const sample of samples) energy += sample * sample;
+                const volume = Math.sqrt(energy / samples.length);
+                if (volume < .045) started = undefined;
+                else if (started === undefined) started = now;
+                else if (now - started > 260) {
+                    candles.find(candle => !candle.disabled)?.click();
+                    started = now + 180;
+                }
+                if (session === microphone) session.frame = requestAnimationFrame(listen);
+            }
+            session.frame = requestAnimationFrame(listen);
+        } catch {
+            if (session && session !== microphone) return;
+            stopListening();
+            hint.textContent = '麦克风没开启，点星星也能吹灭哦';
+        }
+    };
+    window.addEventListener('pagehide', stopListening);
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopListening();
+    });
 }
 
 function setupHug() {

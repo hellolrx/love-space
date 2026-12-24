@@ -31,17 +31,21 @@
             <div>
                 <small>✦　寿星啵的许愿时间　✦</small>
                 <h2 aria-live="polite">偷偷许个愿吧</h2>
-                <p>点一点烛火，把蜡烛一支支吹灭</p>
+                <p aria-live="polite">想好愿望，就叫小星星出来吧</p>
             </div>
             <div class="birthday-cake">
                 <img src="assets/wish-cake.webp" alt="布布和一二坐在粉色爱心蛋糕上，身旁放着两个小礼物盒">
-                <div class="candles">
-                    <button aria-label="吹灭第一支蜡烛"></button>
-                    <button aria-label="吹灭第二支蜡烛"></button>
-                    <button aria-label="吹灭第三支蜡烛"></button>
+                <div class="candles" hidden>
+                    <button aria-label="吹灭黄色蜡烛"><img src="assets/candle-yellow.webp" alt=""></button>
+                    <button aria-label="吹灭蓝色蜡烛"><img src="assets/candle-blue.webp" alt=""></button>
+                    <button aria-label="吹灭红色蜡烛"><img src="assets/candle-red.webp" alt=""></button>
                 </div>
             </div>
-            <button id="to-hug" class="action" hidden>找布布大王抱抱</button>
+            <div class="wish-actions">
+                <button id="light" class="action">吹蜡烛　✦</button>
+                <button id="mic" class="action" hidden>开启麦克风吹蜡烛</button>
+                <button id="to-hug" class="action" hidden>找布布大王抱抱</button>
+            </div>
         </section>
         <section id="hug" hidden>
             <h2 aria-live="polite">寿星啵，过来抱抱～</h2>

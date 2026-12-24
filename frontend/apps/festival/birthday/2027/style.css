@@ -22,7 +22,7 @@ h2 { font-size: clamp(20px,3vh,27px); }
 #party p { font-size: clamp(15px,4vw,18px); line-height: 1.65; }
 #cake { background: radial-gradient(ellipse at 50% 45%,#fff5e7,#f7c9d9 62%,#a8d6ed); }
 video { display: block; width: min(84vw,38vh,340px); aspect-ratio: 9/16; object-fit: cover; border-radius: 26px; box-shadow: 0 0 0 5px #fff6e8,0 12px 36px #75506c45; background: #f4d8e4; }
-#gift[hidden], #to-hug[hidden] { display: block !important; visibility: hidden; }
+#gift[hidden] { display: block !important; visibility: hidden; }
 .tasted video { animation: nibble .55s; }
 @keyframes nibble { 40% { transform: rotate(-3deg) scale(.94); } 75% { transform: rotate(2deg); } }
 #wishes, #hug { background: radial-gradient(ellipse,#fff7e6 8%,#ffe0e9 55%,#c7e6ff); }
@@ -30,14 +30,23 @@ video { display: block; width: min(84vw,38vh,340px); aspect-ratio: 9/16; object-
 #wishes p { font-size: 16px; }
 .birthday-cake { position: relative; width: min(96%,max(270px,54vh),405px); filter: drop-shadow(0 12px 10px #89405b30); }
 .birthday-cake img { display: block; width: 100%; }
-.candles button { position: absolute; bottom: 58%; left: 23%; transform: translateX(-50%); width: 16%; height: 14%; background: repeating-linear-gradient(135deg,var(--stripe,#ed658e) 0 5px,#fff5da 5px 10px) center bottom / 18% 54% no-repeat; filter: drop-shadow(1px 2px 1px #9d573666); }
-.candles button:nth-child(2) { left: 59%; bottom: 55%; --stripe: #879fdc; }
-.candles button:nth-child(3) { left: 77%; --stripe: #64bbad; }
-.candles button::before { content: ''; position: absolute; bottom: 55%; left: calc(50% - 7px); width: 14px; height: 19px; border-radius: 80% 15% 65% 50%; background: radial-gradient(ellipse at 55% 70%,white,#ffdf67 40%,#ff8b4c 74%); box-shadow: 0 0 12px 4px #ffbe44; transform: rotate(-32deg); animation: glow .8s infinite alternate; }
-.candles button:disabled::before { display: none; }
+.wish-actions { min-height: 51px; }
+.birthday-cake > img { transition: filter .5s, opacity .5s; }
+.blowing .birthday-cake > img { filter: blur(11px); opacity: .23; }
+.candles { position: absolute; inset: 0; display: flex; align-items: center; transition: opacity .45s .65s; }
+.candles button { position: relative; width: 33.33%; padding: 0; animation: appear .55s both; }
+.candles button:nth-child(2) { bottom: 8%; animation-delay: .1s; }
+.candles button:last-child { animation-delay: .2s; }
+.candles button::before { content: ''; position: absolute; inset: 12% 5% 24%; border-radius: 50%; background: radial-gradient(#fff8bf,#fffdf199 45%,transparent 70%); animation: glow 1.2s infinite alternate; }
+.candles img { position: relative; pointer-events: none; }
 .candles button:disabled { cursor: default; }
-@keyframes glow { to { transform: rotate(-38deg) scale(.89); } }
-.candles button:disabled::after { content: '✦'; position: absolute; bottom: 50%; left: 0; width: 100%; color: white; animation: wish .7s both; }
+.candles button:disabled img { clip-path: inset(57% 0 0); }
+.candles button:disabled::before { display: none; }
+.candles button:disabled::after { content: '✦'; position: absolute; bottom: 43%; left: 0; width: 100%; color: white; animation: wish .7s both; }
+.fulfilled .candles { opacity: 0; pointer-events: none; }
+.fulfilled .birthday-cake > img { transition-delay: .7s; }
+@keyframes appear { from { opacity: 0; transform: translateY(24px) scale(.7); } 75% { transform: scale(1.06); } }
+@keyframes glow { to { transform: scale(1.15); opacity: .6; } }
 @keyframes wish { to { transform: translateY(-40px) rotate(70deg); opacity: 0; } }
 #hug { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .pair { position: relative; width: min(100%,52vh,450px); aspect-ratio: 1206/980; pointer-events: none; filter: drop-shadow(0 7px 5px #93576c22); }
@@ -66,7 +75,7 @@ article p { margin: .8em 0; }
 .signature { text-align: right; }
 @keyframes reveal { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) {
-    section,article,.tasted video,.candles button::before,.together .pair img:last-child { animation: none; }
+    section,article,.tasted video,.candles button,.candles button::before,.together .pair img:last-child { animation: none; }
     .together .pair::after,.candles button:disabled::after { display: none; }
     .holding .pair img:not(:last-child),.pair img { transition: none; }
 }
