@@ -16,7 +16,7 @@ export const festivals = [
         lockedMessage: '新年礼物还在准备中，2027 年 1 月 1 日再来拆开吧。'
     },
     {
-        date: '2027-01-14', revision: 'r1', name: '生日', title: '第一颗草莓留给小一二',
+        date: '2027-01-14', revision: 'r1', name: '生日', title: '出生的时候布布来看你啦',
         path: 'birthday/2027/', cover: 'assets/birthday-cover.webp',
         lockedMessage: '小一二的生日礼物，1 月 14 日才可以拆哦。'
     }

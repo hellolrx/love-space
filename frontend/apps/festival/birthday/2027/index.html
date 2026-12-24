@@ -4,38 +4,63 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="theme-color" content="#d6efff">
-    <title>第一颗草莓留给小一二 · Gogo & Gigi</title>
+    <title>出生的时候布布来看你啦 · Gogo & Gigi</title>
     <link rel="stylesheet" href="style.css">
     <script type="module" src="script.js"></script>
 </head>
 <body>
     <main hidden>
         <header>
-            <div id="steps" role="img"><i></i><i></i><i></i></div>
+            <div id="steps" role="img"><i></i><i></i><i></i><i></i><i></i></div>
             <button id="sound" aria-label="视频原声" aria-pressed="true">♫</button>
         </header>
         <section id="party">
             <div>
                 <small>✦　2027 · 01 · 14　✦</small>
                 <h1>小一二，生日快乐！</h1>
-                <p>嘘，布布大王在厨房忙了好久，<br>说是要给今天的小寿星一个惊喜。</p>
+                <p>嘘，布布大王在小网站忙了好久，<br>说是要给今天的寿星啵一个惊喜。</p>
             </div>
             <button id="begin" class="action">开始拆礼物　🎁</button>
         </section>
         <section id="cake" hidden>
-            <h2>蛋糕上最大最甜的那颗草莓，<br>布布大王留给谁啦？</h2>
+            <h2 aria-live="polite">是一口香香小蛋糕，<br>布布大王留给谁啦？</h2>
             <video playsinline webkit-playsinline preload="none" aria-label="布布大王陪小一二过生日"></video>
-            <button id="gift" class="action" hidden>当然是小一二啦　🍓</button>
+            <button id="gift" class="action" hidden>当然是小一二啦　🎂</button>
+        </section>
+        <section id="wishes" hidden>
+            <div>
+                <small>✦　寿星啵的许愿时间　✦</small>
+                <h2 aria-live="polite">偷偷许个愿吧</h2>
+                <p>点一点烛火，把蜡烛一支支吹灭</p>
+            </div>
+            <div class="birthday-cake">
+                <img src="assets/wish-cake.webp" alt="布布和一二坐在粉色爱心蛋糕上，身旁放着两个小礼物盒">
+                <div class="candles">
+                    <button aria-label="吹灭第一支蜡烛"></button>
+                    <button aria-label="吹灭第二支蜡烛"></button>
+                    <button aria-label="吹灭第三支蜡烛"></button>
+                </div>
+            </div>
+            <button id="to-hug" class="action" hidden>找布布大王抱抱</button>
+        </section>
+        <section id="hug" hidden>
+            <h2 aria-live="polite">寿星啵，过来抱抱～</h2>
+            <div class="pair" aria-hidden="true">
+                <img src="assets/hug-yier.webp" alt="">
+                <img src="assets/hug-bubu.webp" alt="">
+                <img src="assets/hug-together.webp" alt="">
+            </div>
+            <button id="hold" class="action">长按抱紧布布　♡</button>
+            <button id="to-letter" class="action" hidden>收下布布的生日信</button>
         </section>
         <section id="letter" hidden>
-            <button id="envelope"><span>致 Gigi</span><b aria-hidden="true">🍓</b>轻点拆开生日贺卡</button>
+            <button id="envelope"><span>致 Gigi</span><b aria-hidden="true">🎂</b>轻点拆开生日贺卡</button>
             <article hidden>
-                <img src="../../new-year/2027/assets/gogo-letter-stamp.webp" alt="">
                 <small>2027 · 01 · 14</small>
                 <p>亲爱的香香一二啵：</p>
                 <p>今天切蛋糕的时候，<br>布布大王偷偷许了个愿。</p>
-                <p>想陪你把小零食吃成大自助，<br>把周末睡成两个星期天，<br>再一起去看看生活的五颜六色。</p>
-                <p>还有还有，<br>以后的每一个生日，<br>都想亲手把第一颗草莓喂给你。</p>
+                <p>想陪小啵过好多个这样的生日，<br>每天都能见到小啵子，<br>周末一起去探索各种好吃好玩的。</p>
+                <p>还有还有，<br>等咱俩变成两只小老啵，<br>也要挤在一起，抢着舔蛋糕上的奶油。</p>
                 <strong>生日快乐，我的小一二啵！</strong>
                 <p class="signature">mua啵的Gogo　♡</p>
             </article>
