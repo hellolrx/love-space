@@ -61,7 +61,7 @@ function start() {
         if (!find('#cake').classList.contains('tasted')) {
             find('#cake').classList.add('tasted');
             find('#cake h2').textContent = '给我的乖一二坐上bb椅';
-            gift.textContent = '分布布一口，一起去许愿';
+            gift.textContent = '一起去许愿';
             return;
         }
         show(2);
@@ -128,32 +128,40 @@ function setupWishes() {
             session = { context: new AudioContext() };
             microphone = session;
             mic.textContent = '取消开启';
-            hint.textContent = '只在本机感应音量，不录音、不上传';
             await session.context.resume();
             if (session !== microphone) return;
-            const stream = await navigator.mediaDevices.getUserMedia({ audio: { noiseSuppression: false, autoGainControl: false } });
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: { noiseSuppression: false, autoGainControl: true } });
             if (session !== microphone) {
                 stream.getTracks().forEach(track => track.stop());
                 return;
             }
             session.stream = stream;
             stream.getAudioTracks()[0].onended = stopListening;
+            if (session.context.state !== 'running') await session.context.resume();
+            if (session !== microphone) return;
             const analyser = session.context.createAnalyser();
             session.context.createMediaStreamSource(stream).connect(analyser);
             mic.textContent = '关闭麦克风';
-            hint.textContent = '对着麦克风吹一吹，也可以点星星';
+            hint.textContent = '轻轻吹一吹，或说句话试试吧';
             const samples = new Float32Array(analyser.fftSize);
-            let started;
+            const threshold = .003;
+            let lastFrame = performance.now();
+            let audibleMs = 0;
+            let nextCandleAt = 0;
             function listen(now) {
                 analyser.getFloatTimeDomainData(samples);
                 let energy = 0;
                 for (const sample of samples) energy += sample * sample;
                 const volume = Math.sqrt(energy / samples.length);
-                if (volume < .045) started = undefined;
-                else if (started === undefined) started = now;
-                else if (now - started > 260) {
+                const elapsed = Math.min(50, Math.max(0, now - lastFrame));
+                lastFrame = now;
+                if (now >= nextCandleAt) {
+                    audibleMs = Math.max(0, audibleMs + (volume >= threshold ? elapsed : -elapsed));
+                }
+                if (audibleMs >= 70 && volume >= threshold) {
                     candles.find(candle => !candle.disabled)?.click();
-                    started = now + 180;
+                    audibleMs = 0;
+                    nextCandleAt = now + 400;
                 }
                 if (session === microphone) session.frame = requestAnimationFrame(listen);
             }

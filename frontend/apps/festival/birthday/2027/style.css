@@ -15,8 +15,19 @@ h1,h2,p { margin: 0; font-weight: normal; }
 small { font: bold 14px Georgia,serif; letter-spacing: 2px; color: #a64b72; }
 h1 { margin: 6px 0; font-size: clamp(24px,7vw,39px); color: #a64b61; }
 h2 { font-size: clamp(20px,3vh,27px); }
-.action { border: 2px solid #fff8ed; border-radius: 32px; padding: 10px 25px; color: #75435a; background: linear-gradient(135deg,#ffd2bd,#ffc4d5 55%,#c8ebff); box-shadow: 0 5px 16px #80566a2e,inset 0 0 0 2px #ed9cb4; }
-.action:active { transform: scale(.97); }
+.action {
+    --paper: #ffe4b9;
+    --ink: #925b49;
+    position: relative; isolation: isolate; max-width: 100%; padding: 10px 29px;
+    color: #633e3b; border: 2px solid var(--ink); border-radius: 23px 17px 26px 19px / 18px 24px 19px 23px;
+    background: var(--paper); box-shadow: 0 0 0 3px #fffaf0,1px 5px 0 #80556738;
+    transform: rotate(-1deg); transition: transform .15s;
+}
+.action::after { content: ''; position: absolute; inset: 4px; border: 1px dashed var(--ink); opacity: .52; border-radius: inherit; pointer-events: none; }
+.action:active { transform: translateY(2px) scale(.97); }
+#light,#mic,#gift { --paper: #dcedff; --ink: #647a99; color: #43516c; transform: rotate(1deg); }
+#to-hug,#hold { --paper: #ffdadc; --ink: #a45b67; color: #753e50; }
+#to-letter,#envelope,#finish { --paper: #eee2ff; --ink: #866a99; color: #63456c; }
 #party { min-height: max(100%,570px); justify-content: space-between; text-shadow: 0 1px 4px #fff9; background: linear-gradient(#dff3ff15,#d8efff12 55%,#bedff2aa),url(assets/birthday-home.webp) center 54% / cover no-repeat; }
 #party > div { background: #fffdf1ed; border: 2px solid white; border-radius: 22px; padding: 12px 16px 16px; box-shadow: 0 5px 16px #486e942b; }
 #party p { font-size: clamp(15px,4vw,18px); line-height: 1.65; }
@@ -60,7 +71,7 @@ video { display: block; width: min(84vw,38vh,340px); aspect-ratio: 720/1220; obj
 .together .pair::after { content: '✦'; position: absolute; inset: 0; display: grid; place-items: center; color: white; font-size: 26px; text-shadow: -28px -44px #ffc04f,34px -34px white,42px 28px #ff859a,-42px 26px white; background: radial-gradient(ellipse,#fff8dd,transparent 68%); animation: sparkle .6s both; }
 @keyframes sparkle { from { transform: scale(.3); } to { transform: scale(1.8); opacity: 0; } }
 @keyframes squeeze { from { transform: scale(.85); } 55% { transform: scale(1.035); } }
-#hold { touch-action: none; background: linear-gradient(#ffa1b7,#ffa1b7) left / 0% 100% no-repeat,#ffe7ef; }
+#hold { touch-action: none; background: linear-gradient(#ffa9b7,#ffa9b7) left / 0% 100% no-repeat,var(--paper); }
 .holding #hold { background-size: 100% 100%; transition: background-size var(--hold-duration) linear; }
 #letter { background: radial-gradient(ellipse at 50% 45%,#fff9e7,#ffdeea 47%,#e0dbfa 78%,#d9eeff); }
 #delivery { width: min(96%,460px); perspective: 1050px; }
