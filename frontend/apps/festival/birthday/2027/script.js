@@ -60,7 +60,7 @@ function start() {
         sound.hidden = true;
         if (!find('#cake').classList.contains('tasted')) {
             find('#cake').classList.add('tasted');
-            find('#cake h2').textContent = '啊呜！小啵嘴角沾了点奶油～';
+            find('#cake h2').textContent = '给我的乖一二坐上bb椅';
             gift.textContent = '分布布一口，一起去许愿';
             return;
         }
@@ -70,9 +70,14 @@ function start() {
     find('#to-hug').onclick = () => show(3);
     setupHug();
     find('#to-letter').onclick = () => show(4);
-    find('#envelope').onclick = () => {
-        find('#envelope').hidden = true;
+    find('#envelope').onclick = async event => {
+        event.currentTarget.disabled = true;
+        const delivery = find('#delivery');
+        delivery.classList.add('opening');
+        await Promise.allSettled(delivery.getAnimations({ subtree: true }).map(animation => animation.finished));
+        delivery.hidden = true;
         find('article').hidden = find('#finish').hidden = false;
+        main.scrollTop = 0;
     };
     find('#finish').onclick = () => exit('done');
     show(0);
