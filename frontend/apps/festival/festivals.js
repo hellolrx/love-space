@@ -14,6 +14,11 @@ export const festivals = [
         date: '2027-01-01', revision: 'r1', name: '元旦', title: '我们一起迈向新的一年',
         path: 'new-year/2027/', cover: 'assets/new-year-home.webp',
         lockedMessage: '新年礼物还在准备中，2027 年 1 月 1 日再来拆开吧。'
+    },
+    {
+        date: '2027-01-14', revision: 'r1', name: '生日', title: '第一颗草莓留给小一二',
+        path: 'birthday/2027/', cover: 'assets/birthday-cover.webp',
+        lockedMessage: '小一二的生日礼物，1 月 14 日才可以拆哦。'
     }
 ];
 
